@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Are we bio yet? — Rust Bioinformatics Ecosystem Tracker</title>
+  <meta name="description" content="Comprehensive, live-tracked catalog of Rust bioinformatics tools, libraries, crates, and Rust rewrites of classic genomics software." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script>
+    (function() {
+      const saved = localStorage.getItem("awby-theme");
+      const preferDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (saved === "dark" || (!saved && preferDark)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./" id="brand-home">
+        <img class="brand-logo" src="assets/logo.png" alt="Are we bio yet? logo" width="34" height="34" />
+        <span>Are we bio yet?</span>
+      </a>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Primary views">
+        <button class="nav-tab active" data-tab="catalog" role="tab" aria-selected="true">
+          Catalog <span class="tab-count" id="tab-count-catalog">—</span>
+        </button>
+        <button class="nav-tab" data-tab="rewrites" role="tab" aria-selected="false">
+          Rust Rewrites <span class="tab-count" id="tab-count-rewrites">—</span>
+        </button>
+        <button class="nav-tab" data-tab="readiness" role="tab" aria-selected="false">
+          Domain Readiness <span class="tab-count" id="tab-count-domains">—</span>
+        </button>
+        <button class="nav-tab" data-tab="contribute" role="tab" aria-selected="false">
+          Rubric &amp; Contribute
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-icon" id="theme-toggle" title="Toggle light / dark theme" aria-label="Toggle theme">
+          <svg id="theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a class="btn" href="https://github.com/arewebioyet/arewebioyet.github.io" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          GitHub
+        </a>
+        <button class="btn btn-primary" id="btn-open-contribute">+ Submit Tool</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & Ecosystem Telemetry -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-brand-lockup">
+          <img class="hero-logo" src="assets/logo.png" alt="Are we bio yet? DNA and Rust gear logo" width="76" height="76" />
+          <div>
+            <div class="hero-eyebrow" style="margin-bottom:8px;">
+              <span class="pulse-dot"></span>
+              Ecosystem Status: Production-Ready &amp; Rapidly Expanding
+            </div>
+            <h1 style="margin:0;">
+              Are we bio yet?<br />
+              <span class="hero-verdict">Yes — and accelerating.</span>
+            </h1>
+          </div>
+        </div>
+        <p class="hero-lead">
+          A comprehensive, live-tracked survey of bioinformatics tools, libraries, crates, and
+          high-performance Rust rewrites across GitHub and crates.io — complete with maturity,
+          completeness, activity status, and native-vs-rewrite provenance.
+        </p>
+        <div class="hero-meta">
+          <span class="hero-meta-item" id="meta-updated">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Data updated: <strong id="last-updated-date">loading…</strong>
+          </span>
+          <span class="hero-meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            Sources: GitHub API &amp; crates.io
+          </span>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="hero-kpis">
+        <div class="kpi-card" data-quickfilter="all">
+          <span class="kpi-label">Cataloged Projects</span>
+          <span class="kpi-value" id="kpi-total">—</span>
+          <span class="kpi-sub" id="kpi-total-sub">Tools &amp; Libraries</span>
+          <div class="kpi-bar" id="kpi-kind-bar"></div>
+        </div>
+        <div class="kpi-card" data-quickfilter="production">
+          <span class="kpi-label">Production Ready</span>
+          <span class="kpi-value" id="kpi-prod">—</span>
+          <span class="kpi-sub" id="kpi-prod-sub">Mature &amp; field-tested</span>
+          <div class="kpi-bar" id="kpi-status-bar"></div>
+        </div>
+        <div class="kpi-card" data-quickfilter="rewrite">
+          <span class="kpi-label">Native vs. Rewrites</span>
+          <span class="kpi-value" id="kpi-origin">—</span>
+          <span class="kpi-sub" id="kpi-origin-sub">Rust rewrites tracked</span>
+          <div class="kpi-bar" id="kpi-origin-bar"></div>
+        </div>
+        <div class="kpi-card" data-quickfilter="very_active">
+          <span class="kpi-label">Active Ecosystem</span>
+          <span class="kpi-value" id="kpi-active">—</span>
+          <span class="kpi-sub" id="kpi-active-sub">Updated in last 12 mo</span>
+          <div class="kpi-bar" id="kpi-activity-bar"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- TAB 1: CATALOG EXPLORER -->
+    <section class="section view-panel active" id="view-catalog" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Browse by Bioinformatics Domain</h2>
+          <p class="section-subtitle">Click a domain to filter the catalog, or explore all domains below.</p>
+        </div>
+      </div>
+      <div class="domain-strip" id="domain-strip"></div>
+
+      <!-- Controls -->
+      <div class="controls-panel" style="margin-top: 16px;">
+        <div class="search-row">
+          <div class="search-box">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="search-input" class="search-input" placeholder="Search tools, crates, or replaced tools (e.g. FastQC, samtools, HMMER)…" autocomplete="off" />
+            <button class="search-clear" id="search-clear" title="Clear search" style="display:none">&times;</button>
+          </div>
+
+          <div class="segmented" id="origin-toggle" aria-label="Filter by origin">
+            <button class="active" data-origin="all">All Origins</button>
+            <button data-origin="native">New in Rust</button>
+            <button data-origin="rewrite">Rust Rewrites</button>
+          </div>
+
+          <div class="segmented" id="view-toggle" aria-label="Switch layout">
+            <button class="active" data-layout="cards" title="Card grid view">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+              Cards
+            </button>
+            <button data-layout="table" title="Compact table view">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+              Table
+            </button>
+          </div>
+        </div>
+
+        <div class="filters-row">
+          <div class="filter-group">
+            <label class="filter-label" for="filter-kind">Type</label>
+            <select class="filter-select" id="filter-kind">
+              <option value="all">All Types</option>
+              <option value="tool">CLI Tool / App</option>
+              <option value="library">Library (Crate)</option>
+              <option value="both">Library + CLI</option>
+              <option value="bindings">Rust Core + Py/R Bindings</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label" for="filter-status">Status</label>
+            <select class="filter-select" id="filter-status">
+              <option value="all">All Statuses</option>
+              <option value="production">Production</option>
+              <option value="usable">Usable / Beta</option>
+              <option value="experimental">Experimental / Alpha</option>
+              <option value="archived">Archived / Deprecated</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label" for="filter-completeness">Completeness</label>
+            <select class="filter-select" id="filter-completeness">
+              <option value="all">Any Completeness</option>
+              <option value="4">Complete (4/4)</option>
+              <option value="3">Substantial (3/4)</option>
+              <option value="2">Partial (2/4)</option>
+              <option value="1">Early (1/4)</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label" for="filter-activity">Activity</label>
+            <select class="filter-select" id="filter-activity">
+              <option value="all">Any Activity</option>
+              <option value="very_active">Very Active (&le; 3 mo)</option>
+              <option value="active">Active (&le; 12 mo)</option>
+              <option value="maintained">Maintained (1–2 yr)</option>
+              <option value="dormant">Dormant (&gt; 2 yr)</option>
+              <option value="archived">Archived</option>
+            </select>
+          </div>
+
+          <div class="filter-group" style="margin-left:auto;">
+            <label class="filter-label" for="sort-by">Sort</label>
+            <select class="filter-select" id="sort-by">
+              <option value="relevance">Featured &amp; Impact</option>
+              <option value="stars">GitHub Stars</option>
+              <option value="downloads">crates.io Downloads</option>
+              <option value="recent">Most Recently Updated</option>
+              <option value="completeness">Completeness</option>
+              <option value="name">Name (A–Z)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-bar">
+        <div id="results-count">Loading catalog…</div>
+        <div class="active-filters" id="active-filters"></div>
+      </div>
+
+      <div id="catalog-container"></div>
+      <div class="load-more-wrap" id="load-more-wrap" style="display:none;">
+        <button class="btn" id="btn-load-more">Show more projects</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: RUST REWRITES & SUCCESSORS -->
+    <section class="section view-panel" id="view-rewrites" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Rust Rewrites &amp; Successors of Classic Bioinformatics Tools</h2>
+          <p class="section-subtitle">
+            Comparing established C, C++, Java, and Python bioinformatics tools with their Rust rewrites, ports, and drop-in replacements — including feature parity and current maintenance status.
+          </p>
+        </div>
+        <div class="search-box" style="max-width: 340px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="rewrite-search" class="search-input" style="height:36px;" placeholder="Filter legacy or Rust tool name…" />
+        </div>
+      </div>
+      <div class="rewrites-grid" id="rewrites-grid"></div>
+    </section>
+
+    <!-- TAB 3: DOMAIN READINESS -->
+    <section class="section view-panel" id="view-readiness" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Ecosystem Maturity by Bioinformatics Domain</h2>
+          <p class="section-subtitle">
+            An honest snapshot of where Rust already shines in production genomics &amp; computational biology, and where libraries or tools are still emerging.
+          </p>
+        </div>
+      </div>
+      <div class="readiness-grid" id="readiness-grid"></div>
+    </section>
+
+    <!-- TAB 4: RUBRIC & CONTRIBUTE -->
+    <section class="section view-panel" id="view-contribute" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Classification Rubric &amp; Contributing</h2>
+          <p class="section-subtitle">
+            Transparent criteria for status, completeness, activity, and native-vs-rewrite tagging — plus automated weekly metric refreshes.
+          </p>
+        </div>
+      </div>
+
+      <div class="prose-grid" style="margin-bottom: 24px;">
+        <div class="info-card">
+          <h3>Status &amp; Completeness</h3>
+          <p>We deliberately separate <strong>completeness</strong> from <strong>recent commit frequency</strong> — a finished algorithm crate can be rock-solid without weekly commits.</p>
+          <ul>
+            <li><span class="badge badge-status-production">Production</span> (4/4 Complete): Battle-tested in workflows, published or widely adopted, stable feature set.</li>
+            <li><span class="badge badge-status-usable">Usable / Beta</span> (3/4 Substantial): Ready for real analyses; APIs or edge-case coverage still evolving.</li>
+            <li><span class="badge badge-status-experimental">Experimental</span> (1–2/4 Early/Partial): Prototype, proof-of-concept, or early port missing major features.</li>
+            <li><span class="badge badge-status-archived">Archived</span>: Read-only repository or explicitly deprecated/superseded.</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>Activity Level (Automated)</h3>
+          <p>Computed automatically from the latest GitHub push, GitHub release, and crates.io publish date via a weekly GitHub Action:</p>
+          <ul>
+            <li><span class="activity-pill"><span class="act-dot act-very_active"></span><strong>Very Active</strong></span> — Updated within the last 90 days</li>
+            <li><span class="activity-pill"><span class="act-dot act-active"></span><strong>Active</strong></span> — Updated within the last 12 months</li>
+            <li><span class="activity-pill"><span class="act-dot act-maintained"></span><strong>Maintained</strong></span> — Updated 1–2 years ago</li>
+            <li><span class="activity-pill"><span class="act-dot act-dormant"></span><strong>Dormant</strong></span> — No commits/releases in 2+ years</li>
+            <li><span class="activity-pill"><span class="act-dot act-archived"></span><strong>Archived</strong></span> — Archived on GitHub</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>Native Rust vs. Rust Rewrite</h3>
+          <p>Every entry is tagged by its provenance so users can distinguish novel Rust-native methods from ports of established tools:</p>
+          <ul>
+            <li><span class="badge badge-native">New in Rust</span> — Novel algorithm, format, library, or tool originally designed and implemented in Rust.</li>
+            <li><span class="badge badge-rewrite">Rust Rewrite</span> — Explicit rewrite, port, or drop-in replacement for an existing non-Rust bioinformatics tool (e.g., <em>FastQC</em>, <em>NanoFilt</em>, <em>seqtk</em>, <em>HMMER</em>, <em>sam-dump</em>, <em>STAR</em>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>Submit a Missing Tool or Library</h3>
+        <p>Fill out the form below to generate a ready-to-paste entry for <code class="mono">data/curated.json</code> or open a pre-filled GitHub issue directly.</p>
+        <div class="form-grid" style="margin-top: 14px;">
+          <div class="form-field">
+            <label for="sub-name">Project Name</label>
+            <input id="sub-name" placeholder="e.g. chopper" />
+          </div>
+          <div class="form-field">
+            <label for="sub-repo">GitHub Repository (owner/repo)</label>
+            <input id="sub-repo" placeholder="e.g. wdecoster/chopper" />
+          </div>
+          <div class="form-field">
+            <label for="sub-crate">crates.io Crate Name (optional)</label>
+            <input id="sub-crate" placeholder="e.g. chopper" />
+          </div>
+          <div class="form-field">
+            <label for="sub-domain">Primary Domain</label>
+            <select id="sub-domain"></select>
+          </div>
+          <div class="form-field">
+            <label for="sub-kind">Kind</label>
+            <select id="sub-kind">
+              <option value="tool">CLI Tool / App</option>
+              <option value="library">Library (Crate)</option>
+              <option value="both">Library + CLI</option>
+              <option value="bindings">Rust Core + Py/R Bindings</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="sub-origin">Origin</label>
+            <select id="sub-origin">
+              <option value="native">New in Rust (Native)</option>
+              <option value="rewrite">Rust Rewrite / Port</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="sub-replaces">Replaces / Rewrite of (comma-separated, if rewrite)</label>
+            <input id="sub-replaces" placeholder="e.g. NanoFilt, NanoLyse" />
+          </div>
+          <div class="form-field">
+            <label for="sub-status">Status / Completeness</label>
+            <select id="sub-status">
+              <option value="production:4">Production — Complete (4/4)</option>
+              <option value="usable:3">Usable / Beta — Substantial (3/4)</option>
+              <option value="experimental:2">Experimental — Partial (2/4)</option>
+              <option value="experimental:1">Experimental — Early (1/4)</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label for="sub-desc">Short Description</label>
+            <textarea id="sub-desc" rows="2" placeholder="Concise summary of what the tool or library does…"></textarea>
+          </div>
+        </div>
+        <pre class="json-preview" id="sub-json-preview"></pre>
+        <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
+          <button class="btn" id="btn-copy-json">Copy JSON Entry</button>
+          <a class="btn btn-primary" id="btn-open-gh-issue" href="#" target="_blank" rel="noopener">Open Pre-filled GitHub Issue</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-Over Detail Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="detail-drawer" aria-hidden="true" aria-label="Project details">
+    <div class="drawer-head">
+      <div style="min-width:0;">
+        <h2 class="card-title" id="drawer-title" style="font-size:1.3rem;">—</h2>
+        <div class="card-repo" id="drawer-repo">—</div>
+      </div>
+      <button class="btn btn-icon" id="drawer-close" aria-label="Close details">&times;</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Are we bio yet?</strong> — Community-maintained tracker for Rust in bioinformatics &amp; computational biology.
+      </div>
+      <div style="display:flex; gap:16px; flex-wrap:wrap;">
+        <a href="data/catalog.json" target="_blank">Raw JSON API</a>
+        <a href="https://github.com/arewebioyet/arewebioyet.github.io" target="_blank" rel="noopener">Repository</a>
+        <a href="https://github.com/arewebioyet/arewebioyet.github.io/issues/new" target="_blank" rel="noopener">Suggest an Entry</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>
