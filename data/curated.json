@@ -880,6 +880,18 @@
       "description": "FM-index with lookup table"
     },
     {
+      "id": "mincorr",
+      "name": "mincorr",
+      "repo": "deminden/min-rust-corr",
+      "crate": "mincorr",
+      "domain": "core-algorithms",
+      "kind": "both",
+      "origin": "native",
+      "status": "usable",
+      "completeness": 3,
+      "description": "Fast correlation matrices for expression-style wide data: Pearson, Spearman, Kendall, bicor, partial, distance and other correlations, as a Rust library, command-line tool and Python package."
+    },
+    {
       "id": "minimizer-iter",
       "name": "minimizer-iter",
       "repo": "rust-seq/minimizer-iter",
@@ -1640,6 +1652,18 @@
       "description": "Blazing-Fast Bioinformatic Operations on Python DataFrames"
     },
     {
+      "id": "rnaa",
+      "name": "RNAA",
+      "repo": "deminden/RNAA",
+      "crate": "rnaa",
+      "domain": "data-workflows",
+      "kind": "tool",
+      "origin": "native",
+      "status": "usable",
+      "completeness": 3,
+      "description": "RNA-seq pipeline in one binary: resolves ENA/SRA accessions, downloads and trims reads, quantifies transcripts, and runs differential expression, co-expression and enrichment analysis with resumable state."
+    },
+    {
       "id": "seqcol-rs",
       "name": "seqcol_rs",
       "repo": "COMBINE-lab/seqcol_rs",
@@ -2307,6 +2331,18 @@
       "status": "usable",
       "completeness": 3,
       "description": "Efficient gzip to BGZF transcoder using half-decompression (2-4x faster than decompress+recompress)"
+    },
+    {
+      "id": "rsra",
+      "name": "rsra",
+      "repo": "deminden/rsra",
+      "crate": "rsra",
+      "domain": "io-formats",
+      "kind": "both",
+      "origin": "native",
+      "status": "usable",
+      "completeness": 3,
+      "description": "Pure-Rust reader for NCBI SRA archives, including aligned and SRA Lite archives, as a library and a small FASTQ command, with no C library."
     },
     {
       "id": "rust-htslib",
@@ -5333,15 +5369,15 @@
       "repo": "deminden/kallistors",
       "crate": "kallistors",
       "domain": "transcriptomics-single-cell",
-      "kind": "tool",
+      "kind": "both",
       "origin": "rewrite",
       "replaces": [
         "kallisto"
       ],
       "rewrite_note": "Fast RNA-seq pseudoalignment & quantification in Rust inspired by kallisto.",
-      "status": "experimental",
-      "completeness": 2,
-      "description": "Fast RNA-seq quantification and pseudoalignment in Rust. Up to 15.4\u00d7 faster than kallisto in eight-thread bulk benchmarks, with compatible indexes and single-cell BUS support."
+      "status": "usable",
+      "completeness": 3,
+      "description": "Fast RNA-seq pseudoalignment and transcript quantification with kallisto-compatible indexes and outputs, bootstraps and single-cell BUS workflows."
     },
     {
       "id": "libradicl",
@@ -5441,6 +5477,39 @@
       "status": "production",
       "completeness": 4,
       "description": "Rust reference index builder for splici/spliceu single-cell RNA-seq quantification."
+    },
+    {
+      "id": "rsdeseq2",
+      "name": "rsdeseq2",
+      "repo": "deminden/rsdeseq2",
+      "crate": "rsdeseq2",
+      "domain": "transcriptomics-single-cell",
+      "kind": "both",
+      "origin": "rewrite",
+      "replaces": [
+        "DESeq2"
+      ],
+      "rewrite_note": "Independent Rust reimplementation of the DESeq2 workflow; the command line and library need neither R nor DESeq2.",
+      "status": "usable",
+      "completeness": 3,
+      "description": "RNA-seq differential expression analysis with DESeq2's method, defaults and results, as a command-line tool, Rust library and R package."
+    },
+    {
+      "id": "rsfgsea",
+      "name": "rsfgsea",
+      "repo": "deminden/rsfgsea",
+      "crate": "rsfgsea",
+      "domain": "transcriptomics-single-cell",
+      "kind": "both",
+      "origin": "rewrite",
+      "replaces": [
+        "fgsea",
+        "blitzGSEA"
+      ],
+      "rewrite_note": "Rust implementation of the fgsea simple and multilevel workflows and of blitzGSEA.",
+      "status": "usable",
+      "completeness": 3,
+      "description": "Preranked gene set enrichment analysis with fgsea- and blitzGSEA-compatible modes and a redundancy-aware method, for the command line, Rust, Python and R."
     },
     {
       "id": "rust-pseudoaligner",
